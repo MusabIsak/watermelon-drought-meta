@@ -1,10 +1,13 @@
-# Study plan (fixed before analysis of validation data)
+# Study plan (working outline)
+
+> Note (v1.1): this is the working outline written while the analysis was set up. It was not registered and is
+> kept for transparency only. Where it differs from the article, the article and the scripts are authoritative;
+> in particular, read sampling was deterministic (see README, Run order step 1), not seeded random sampling.
 
 Working title: **A conserved, drought-specific transcriptional signature in watermelon revealed by
 multi-study meta-analysis and validated across tissues, time and species**
 
-Date fixed: 12 October 2026. Validation datasets (cucumber) are processed but not inspected until the
-signature is frozen.
+Date written: 12 October 2026.
 
 ## Data (91 public RNA-seq libraries, NCBI SRA / ENA)
 
@@ -26,7 +29,8 @@ Excluded after inspection: studies without controls (PRJNA1429590), unreadable g
 (PRJNA246706, PRJNA219371, PRJNA952866), non-drought topics returned by keyword search.
 
 ## Processing
-Reads streamed from ENA, randomly subsampled to 8 M reads (fixed seed, identical draw for both mates),
+Reads streamed from ENA and depth-standardised (as finally run: 16 PRJNA454040 libraries subsampled to 8 M reads
+by deterministic record-level sampling; first 4 M reads / pairs for all other libraries),
 quantified with Salmon 1.10 (selective alignment, GC/sequence bias correction) against 97103 v2.5
 transcripts (CuGenDB); gene-level aggregation.
 
@@ -40,7 +44,7 @@ transcripts (CuGenDB); gene-level aggregation.
 5. Benchmark: ML classifiers (RF, XGBoost, L1-logistic, SVM) under the same LOSO scheme.
 
 ## Secondary analyses
-6. **Cross-species validation** (cucumber, untouched until signature frozen): orthologs by reciprocal best
+6. **Cross-species validation** (cucumber): orthologs by reciprocal best
    DIAMOND hits; signature score AUC; correlation of ortholog log2FC.
 7. **Specificity**: score in salt and cold datasets; split CDS into drought-specific vs shared abiotic genes.
 8. **Temporal dynamics**: activation of CDS genes across 1–24 h PEG (early vs late responders).
