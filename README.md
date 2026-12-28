@@ -1,9 +1,13 @@
-# Conserved core drought transcriptome in watermelon — code and processed data
+# A reproducible core drought transcriptome in watermelon — code and processed data
 
 Code and processed results for:
 
-> Isak, M.A., Şimşek, Ö. A conserved core drought transcriptome in watermelon: multi-study meta-analysis validated
-> across tissues, time, stresses and species. Manuscript submitted.
+> Isak, M.A., Can, C., Yetişir, H., Şimşek, Ö. A reproducible core drought transcriptome in watermelon revealed by
+> meta-analysis and cross-species validation. Manuscript submitted.
+
+Archive: Zenodo, https://doi.org/10.5281/zenodo.25524108 (all versions). The `results/` folder (count and TPM
+matrices, per-study DE tables, meta-analysis and all downstream results) is included in the Zenodo archive; the
+GitHub repository holds the code and metadata only.
 
 The study uses public RNA-seq data only (91 libraries from 10 BioProjects; see `metadata/design.tsv`). No new
 sequencing data were generated.
@@ -14,7 +18,7 @@ sequencing data were generated.
 |---|---|
 | `metadata/design.tsv` | Sample sheet: run, study, crop, stress, role (discovery / validation / specificity), condition, tissue, genotype, time point, layout, read count, ENA FASTQ URLs, MD5 checksums and sizes. Group labels were assigned from BioSample attributes before analysis. |
 | `metadata/all_projects_screened.tsv` | All cucurbit BioProjects retrieved from NCBI for screening (12 October 2026). |
-| `metadata/STUDY_PLAN.md` | Pre-specified analysis plan (signature definition and validation tests). |
+| `metadata/STUDY_PLAN.md` | Working analysis outline written during the project (not a pre-registration; see the note in the file). |
 | `scripts/census/` | BioProject census, run metadata and sample-sheet construction. |
 | `scripts/processing/` | Download, depth standardisation and Salmon quantification per run. |
 | `scripts/analysis/` | Differential expression, meta-analysis, validation, functional analysis, network, figures and the sensitivity, validation and orthologue-evidence analyses. |
@@ -53,8 +57,9 @@ salmon index -t reference/Cucumis_sativus.ASM407v2.cdna.all.fa.gz -i reference/c
 
 1. **Quantification** (per run; `jobs_*.txt` lines are `RUN READCOUNT URL1;URL2 MD5_1;MD5_2 INDEX BYTES1;BYTES2`):
    `cat jobs.txt | xargs -P 4 -L 1 scripts/processing/proc_fast.sh` → `quant/<run>/quant.sf`.
-   Files < 1.2 GB are downloaded completely (MD5-checked) and subsampled to 8 M reads; for larger files the first
-   4 M reads / read pairs are used. Robustness runs: `proc_s1.sh` (first 4 M reads of PRJNA454040) and `proc_s2.sh`
+   The 16 single-end libraries of PRJNA454040 (files < 1.2 GB) are downloaded completely (MD5-checked) and
+   subsampled to 8 M reads by deterministic record-level sampling spread across each file; for the 75 libraries
+   of the other nine studies the first 4 M reads / read pairs are used (one strategy per study). Robustness runs: `proc_s1.sh` (first 4 M reads of PRJNA454040) and `proc_s2.sh`
    (complete PRJNA326331 files subsampled to 4 M pairs by deterministic record-level selection applied identically
    to both mates).
 2. `scripts/analysis/a1_de.py` — gene matrices and PyDESeq2 per study/contrast (`results/de/`, `contrasts.tsv`).
@@ -69,7 +74,9 @@ salmon index -t reference/Cucumis_sativus.ASM407v2.cdna.all.fa.gz -i reference/c
    `e1_specificity.py` (salt/cold effect sizes and detectability), `e1_network_stability.py` (per-study, leave-one-out
    and bootstrap network robustness), `e1_candidates.py` (prioritised candidates), `e2_genotype_check.py` (genotype identity of the PRJNA1150737 libraries), `e3_public_functional.py` (public Arabidopsis
    ABA-mutant, ABA time-course and ChIP-seq data for orthologues; run `scripts/census/fetch_arabidopsis_public.sh` first)
-   and `e3_candidate_evidence.py` (three-level evidence profile of each signature gene, curated published genetic evidence).
+   and `e3_candidate_evidence.py` (three-level evidence profile of each signature gene, curated published genetic evidence),
+   and `e4_peg6h_weights.py` (pooled PEG time course replaced by the 6 h vs 0 h contrast; random-effects weight of
+   each discovery study across signature genes).
 8. `a6_figures.py`, `e3_figure7.py`, `e1_graphical_abstract.py` — Figures 1–7, S1–S3 and the graphical abstract.
 9. `e1_supplementary.py` — Supplementary Tables S1–S14 (Excel).
 
@@ -85,7 +92,7 @@ Random seeds are fixed in every script; all numbers in the manuscript are genera
 | Fig. 4, Tables S3, S9 | `results/validation/specificity.tsv`, `time_course.tsv`, `tolerance.tsv`, `results/extended/specificity_detectability*.tsv` |
 | Fig. 5, Table S5 | `results/function/` |
 | Fig. 6, Fig. S1, Tables S5, S10 | `results/network/`, `results/extended/network_*.tsv` |
-| Fig. S2, Table S6 | `results/extended/meta_sensitivity.tsv` |
+| Fig. S2, Table S6 | `results/extended/meta_sensitivity.tsv`, `peg6h_sensitivity.tsv`, `study_weights_summary.tsv`, `study_weights_cds.tsv` |
 | Fig. S3, Tables S8, S11 | `results/robustness/`, `results/extended/S1b_root_*.tsv`, `lowmap_classification.tsv`, `prjna1150737_genotype_*.tsv` |
 | Table S12 | `results/extended/candidate_priority.tsv` |
 | Fig. 7, Table S14 | `results/extended/public_functional_sets.tsv`, `public_functional_genes.tsv` |
