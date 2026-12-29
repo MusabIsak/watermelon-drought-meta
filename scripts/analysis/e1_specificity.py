@@ -1,4 +1,4 @@
-"""effect sizes and detectability for the 195 CDS genes not detected as responsive under
+"""effect sizes and detectability for the CDS genes (96 in v1.2) not detected as responsive under
 the available salt and cold conditions. For every gene x salt/cold contrast: expressed/tested or not, log2FC with
 95% CI, and classification:
   not_tested      - filtered out (too low expression in that study)

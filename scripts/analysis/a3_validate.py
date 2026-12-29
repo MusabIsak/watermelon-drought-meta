@@ -165,7 +165,8 @@ def specificity(cds):
     for c in spec:
         d = pd.read_csv(R / "de" / f"{c}.tsv", sep="\t", index_col=0)
         tab[f"lfc_{c}"] = d.log2FoldChange.reindex(tab.index)
-        tab[f"sig_{c}"] = ((d.padj < 0.05) & (d.log2FoldChange.abs() >= 1)).reindex(tab.index).fillna(False)
+        # v1.2: adjusted P < 0.05 only, the same rule as for the held-out drought and cucumber studies
+        tab[f"sig_{c}"] = (d.padj < 0.05).reindex(tab.index).fillna(False)
     same = []
     for g, r in tab.iterrows():
         n = 0
@@ -198,7 +199,8 @@ def time_course(cds):
     for tp in ["1h", "6h", "12h", "24h"]:
         d = pd.read_csv(R / "de" / f"WM_Leaf_PEGtime_2024__{tp}.tsv", sep="\t", index_col=0)
         t[tp] = d.log2FoldChange.reindex(t.index)
-        t[f"sig_{tp}"] = ((d.padj < 0.05) & (d.log2FoldChange.abs() >= 1)).reindex(t.index).fillna(False)
+        # v1.2: adjusted P < 0.05 only (no |log2FC| filter), as in the specificity and validation analyses
+        t[f"sig_{tp}"] = (d.padj < 0.05).reindex(t.index).fillna(False)
 
     def first(r):
         for tp in ["1h", "6h", "12h", "24h"]:
