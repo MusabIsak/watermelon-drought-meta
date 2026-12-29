@@ -108,6 +108,16 @@ Random seeds are fixed in every script; all numbers in the manuscript are genera
 * Two runs of PRJNA1150737 were deposited as three files; only the two mate files were used.
 * SRR3706796 duplicates SRR3707382 and was excluded.
 
+## Version history
+
+* v1.2 (29 Dec 2026): one significance rule throughout. In `a3_validate.py` the salt/cold overlap and the PEG
+  time-course timing now use adjusted P < 0.05 only (previously also |log2FC| >= 1), the same rule as the held-out
+  drought and cucumber comparisons and as stated in the article. Re-run outputs: `results/validation/specificity.tsv`,
+  `specificity_by_contrast.tsv`, `time_course.tsv`, `results/extended/specificity_detectability*.tsv`, and the
+  class / first-response columns of `candidate_priority.tsv` and `candidate_evidence.tsv` (ranking unchanged).
+* v1.1 (28 Dec 2026): final title and authors; `e4_peg6h_weights.py`; corrected sampling description.
+* v1.0 (22 Dec 2026): first release.
+
 ## Licence and citation
 
 Code: MIT licence (see `LICENSE`). Processed data: CC BY 4.0. Please cite the article and the archived dataset

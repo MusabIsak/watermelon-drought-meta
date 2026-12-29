@@ -15,8 +15,8 @@ authors:
   - family-names: Şimşek
     given-names: Özhan
     affiliation: "Erciyes University, Kayseri, Türkiye"
-version: "1.1.0"
-date-released: "2026-12-28"
+version: "1.2.0"
+date-released: "2026-12-29"
 doi: "10.5281/zenodo.25524108"
 license: MIT
 repository-code: "https://github.com/MusabIsak/watermelon-drought-meta"
