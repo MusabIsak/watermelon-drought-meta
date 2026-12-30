@@ -75,8 +75,9 @@ salmon index -t reference/Cucumis_sativus.ASM407v2.cdna.all.fa.gz -i reference/c
    and bootstrap network robustness), `e1_candidates.py` (prioritised candidates), `e2_genotype_check.py` (genotype identity of the PRJNA1150737 libraries), `e3_public_functional.py` (public Arabidopsis
    ABA-mutant, ABA time-course and ChIP-seq data for orthologues; run `scripts/census/fetch_arabidopsis_public.sh` first)
    and `e3_candidate_evidence.py` (three-level evidence profile of each signature gene, curated published genetic evidence),
-   and `e4_peg6h_weights.py` (pooled PEG time course replaced by the 6 h vs 0 h contrast; random-effects weight of
-   each discovery study across signature genes).
+   `e4_peg6h_weights.py` (pooled PEG time course replaced by the 6 h vs 0 h contrast; random-effects weight of
+   each discovery study across signature genes) and `e5_genotype_test.py` (M20 vs Y34: paired Wilcoxon test and a
+   sign test adjusted for gene dependence with M_eff estimated for the tested genes).
 8. `a6_figures.py`, `e3_figure7.py`, `e1_graphical_abstract.py` — Figures 1–7, S1–S3 and the graphical abstract.
 9. `e1_supplementary.py` — Supplementary Tables S1–S14 (Excel).
 
@@ -89,7 +90,7 @@ Random seeds are fixed in every script; all numbers in the manuscript are genera
 | Table 1, Table S1 | `metadata/design.tsv`, `results/qc.tsv` |
 | Fig. 2, Table S2 | `results/de/`, `results/meta.tsv.gz`, `results/cds_annotated.tsv` |
 | Fig. 3, Tables S4, S7 | `results/validation/loso.tsv`, `cross_species*.tsv`, `results/extended/validation_uncertainty.tsv`, `validation_competitive.tsv` |
-| Fig. 4, Tables S3, S9 | `results/validation/specificity.tsv`, `time_course.tsv`, `tolerance.tsv`, `results/extended/specificity_detectability*.tsv` |
+| Fig. 4, Tables S3, S9 | `results/validation/specificity.tsv`, `time_course.tsv`, `tolerance.tsv`, `results/extended/specificity_detectability*.tsv`, `genotype_tests.tsv` |
 | Fig. 5, Table S5 | `results/function/` |
 | Fig. 6, Fig. S1, Tables S5, S10 | `results/network/`, `results/extended/network_*.tsv` |
 | Fig. S2, Table S6 | `results/extended/meta_sensitivity.tsv`, `peg6h_sensitivity.tsv`, `study_weights_summary.tsv`, `study_weights_cds.tsv` |
@@ -110,6 +111,8 @@ Random seeds are fixed in every script; all numbers in the manuscript are genera
 
 ## Version history
 
+* v1.3 (30 Dec 2026): added `e5_genotype_test.py` and `results/extended/genotype_tests.tsv` (M20 vs Y34 tests;
+  M_eff = 56 estimated for the 799 tested CDS genes across the 43 discovery libraries).
 * v1.2 (29 Dec 2026): one significance rule throughout. In `a3_validate.py` the salt/cold overlap and the PEG
   time-course timing now use adjusted P < 0.05 only (previously also |log2FC| >= 1), the same rule as the held-out
   drought and cucumber comparisons and as stated in the article. Re-run outputs: `results/validation/specificity.tsv`,
